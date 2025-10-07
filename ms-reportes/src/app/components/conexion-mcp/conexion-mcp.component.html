@@ -1,0 +1,22 @@
+<div class="conexion-mcp-section">
+  <h2>Conexión MCP</h2>
+  
+  <table class="conexion-table">
+    <tr>
+      <th>Servidor</th>
+      <td>{{ conexion.servidor }}</td>
+    </tr>
+    <tr>
+      <th>Recurso</th>
+      <td>{{ conexion.recurso }}</td>
+    </tr>
+    <tr>
+      <th>Permisos</th>
+      <td>
+        <span class="permiso-tag" *ngFor="let permiso of conexion.permisos">
+          {{ permiso }}
+        </span>
+      </td>
+    </tr>
+  </table>
+</div>

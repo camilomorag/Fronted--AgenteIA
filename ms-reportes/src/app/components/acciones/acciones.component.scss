@@ -1,0 +1,41 @@
+.acciones-section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+  .acciones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+
+    .accion-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+
+      &:hover {
+        background: #e8f4fd;
+        border-color: #3498db;
+        transform: translateY(-2px);
+      }
+
+      .icono {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+
+      .nombre {
+        font-weight: 600;
+        color: #2c3e50;
+        text-align: center;
+      }
+    }
+  }
+}

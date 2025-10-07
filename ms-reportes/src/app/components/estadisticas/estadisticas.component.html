@@ -1,0 +1,14 @@
+<div class="estadisticas-section">
+  <h2>Estadísticas</h2>
+  
+  <div class="ejemplo-section">
+    <p><strong>Ej:</strong> {{ estadisticas.ejemplo }}</p>
+    <button class="enviar-btn">Enviar</button>
+  </div>
+
+  <div class="acciones-grid">
+    <div class="accion-item" *ngFor="let accion of estadisticas.acciones">
+      {{ accion }}
+    </div>
+  </div>
+</div>

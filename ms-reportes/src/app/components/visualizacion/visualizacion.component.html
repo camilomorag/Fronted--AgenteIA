@@ -1,0 +1,19 @@
+<div class="visualizacion-section">
+  <div class="opciones-visualizacion">
+    <button class="opcion-btn" *ngFor="let opcion of opciones" 
+            [class.active]="opcion === 'Consultar'">
+      {{ opcion }}
+    </button>
+  </div>
+
+  <div class="grafico-mock">
+    <h3>Barras ilustrativas (mock). En producción: gráficos reales desde ms-reportes.</h3>
+    
+    <div class="barras-container">
+      <div class="barra" *ngFor="let valor of generarBarrasMock()" 
+           [style.height]="valor + '%'">
+        <span class="valor">{{ valor }}%</span>
+      </div>
+    </div>
+  </div>
+</div>

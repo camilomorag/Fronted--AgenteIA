@@ -1,0 +1,31 @@
+<div class="consulta-section">
+  <h2>Consultar</h2>
+  
+  <div class="reporte-table" *ngFor="let reporte of reportes">
+    <table class="tipo-reporte">
+      <tr>
+        <th>Tipo de reporte</th>
+        <th>Resumen</th>
+      </tr>
+      <tr>
+        <td>{{ reporte.tipo }}</td>
+        <td>{{ reporte.resumen }}</td>
+      </tr>
+    </table>
+
+    <table class="detalles-reporte">
+      <tr>
+        <th>Parqueadero</th>
+        <th>Ocupación Promedio</th>
+        <th>Pico Máximo</th>
+        <th>Ingresos (estim.)</th>
+      </tr>
+      <tr>
+        <td>{{ reporte.parqueadero }}</td>
+        <td>{{ reporte.ocupacionPromedio }}</td>
+        <td>{{ reporte.picoMaximo }}</td>
+        <td>{{ reporte.ingresosEstimados }}</td>
+      </tr>
+    </table>
+  </div>
+</div>

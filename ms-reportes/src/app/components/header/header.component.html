@@ -1,0 +1,65 @@
+<div class="header">
+  <h1>{{ title }}</h1>
+  <p class="subtitle">{{ subtitle }}</p>
+  
+  <div class="ai-agent-section">
+    <h2>Agente de IA</h2>
+    <p>Describe lo que necesitas y rellenará el formulario.</p>
+    <p class="connection-info">
+      Conectado a ms-reportes (v0). Base de datos: estadísticas.
+    </p>
+    <p class="capabilities">
+      ¿Qué necesitas? Puedo consultar ocupación, uso por período y reportes financieros. 
+      También puedo crear reportes y programarios.
+    </p>
+
+    <!-- Área de chat interactivo -->
+    <div class="chat-container">
+      <div class="chat-messages">
+        <div *ngFor="let mensaje of mensajes" 
+             [class]="'mensaje ' + mensaje.tipo">
+          <div class="mensaje-contenido">
+            {{ mensaje.contenido }}
+          </div>
+          <div class="mensaje-timestamp">
+            {{ mensaje.timestamp | date:'HH:mm' }}
+          </div>
+        </div>
+
+        <div *ngIf="estaProcesando" class="mensaje ia procesando">
+          <div class="mensaje-contenido">
+            <div class="typing-indicator">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            Procesando tu solicitud...
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-container">
+        <input 
+          type="text" 
+          [(ngModel)]="mensajeUsuario"
+          (keyup.enter)="enviarMensaje()"
+          placeholder="Describe lo que necesitas..."
+          class="chat-input"
+          [disabled]="estaProcesando">
+        <button 
+          (click)="enviarMensaje()"
+          class="send-button"
+          [disabled]="!mensajeUsuario.trim() || estaProcesando">
+          <span *ngIf="!estaProcesando">Enviar</span>
+          <span *ngIf="estaProcesando">...</span>
+        </button>
+      </div>
+
+      <div class="chat-actions" *ngIf="mensajes.length > 0">
+        <button (click)="limpiarChat()" class="clear-chat-btn">
+          Limpiar conversación
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
